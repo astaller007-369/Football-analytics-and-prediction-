@@ -524,5 +524,5 @@ with tab_pred:
             st.text_area("Ticket Log Slip", value=ticket, height=260)
         st.markdown("### 🧮 Dixon-Coles Probability Matrix Distribution Grid")
         grid_matrix = res.get("raw_matrix", np.zeros((max_score_cap + 1, max_score_cap + 1)))
-        grid_df = pd.DataFrame(grid_matrix, index=[f"Home {i}" for i in range(grid_matrix.shape)], columns=[f"Away {j}" for j in range(grid_matrix.shape)])
+        grid_df = pd.DataFrame(grid_matrix, index=[f"Home {i}" for i in range(grid_matrix.shape[0])], columns=[f"Away {j}" for j in range(grid_matrix.shape[1])])
         st.dataframe(grid_df.style.format("{:.4f}").background_gradient(cmap="Blues"), use_container_width=True)
